@@ -54,7 +54,7 @@ As regras de negócio rodam em dois lugares. No app, dão retorno imediato ao us
 1. Crie um projeto no Supabase.
 2. No **SQL Editor**, execute o conteúdo de `supabase/schema.sql`.
 3. Em **Authentication → Sign In / Providers → Email**, desative **Confirm email**, para que o cadastro já faça login (recomendado para testes).
-4. Em **Project Settings → API**, copie a *Project URL* e a chave *anon public*.
+4. Em **Project Settings → API Keys**, copie a chave **publishable** (`sb_publishable_...`); a *Project URL* aparece no botão **Connect** do topo do painel. Projetos antigos mostram a chave *anon* (legada), que funciona igual.
 
 ## Execução em desenvolvimento
 
@@ -80,7 +80,7 @@ npm install -g eas-cli
 eas login
 eas init                                   # vincula o projeto à sua conta Expo
 eas env:create --name EXPO_PUBLIC_SUPABASE_URL --value "https://SEU-PROJETO.supabase.co" --environment preview --visibility plaintext
-eas env:create --name EXPO_PUBLIC_SUPABASE_ANON_KEY --value "SUA-CHAVE-ANON" --environment preview --visibility plaintext
+eas env:create --name EXPO_PUBLIC_SUPABASE_ANON_KEY --value "sb_publishable_..." --environment preview --visibility plaintext
 eas build -p android --profile preview
 ```
 
@@ -100,7 +100,7 @@ npm run test:db     # 31 testes das regras e da RLS no banco (requer PostgreSQL 
 - **Trocar o perfil de um usuário:** `update usuarios set perfil = 'GESTOR' where email = '...';`
 - **Consultar reservas:** *Table Editor → reservas*. Reservas canceladas permanecem no histórico.
 - **Segurança:** toda tabela tem RLS ativa. O gestor só altera as próprias quadras; o jogador só vê e altera as próprias reservas. A agenda pública usa a função `horarios_ocupados`, que não expõe quem reservou.
-- **Credenciais:** o arquivo `.env` não é versionado. A chave *anon* é pública por natureza, e a proteção dos dados vem das políticas RLS. Nunca use a chave *service_role* no app.
+- **Credenciais:** o arquivo `.env` não é versionado. A chave *publishable* (ou *anon*, nos projetos antigos) é pública por natureza, e a proteção dos dados vem das políticas RLS. Nunca use a chave *secret* (ou *service_role*) no app.
 
 ## Comportamento sem conexão (R5)
 
