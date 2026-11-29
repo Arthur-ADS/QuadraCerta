@@ -1,0 +1,44 @@
+{
+  "expo": {
+    "name": "QuadraCerta",
+    "slug": "quadracerta",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "br.edu.pucgoias.quadracerta"
+    },
+    "android": {
+      "package": "br.edu.pucgoias.quadracerta",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#0B5D3B",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "blockedPermissions": ["android.permission.ACCESS_BACKGROUND_LOCATION"]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-sqlite",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "O QuadraCerta usa sua localização para mostrar as quadras mais próximas."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#0B5D3B"
+        }
+      ]
+    ]
+  }
+}
