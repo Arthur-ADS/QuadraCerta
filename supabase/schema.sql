@@ -319,4 +319,16 @@ with check (
 create policy reservas_delete on public.reservas for delete to authenticated
 using (jogador_id = auth.uid() and status <> 'ATIVA');
 
+-- ---------------------------------------------------------------------------
+-- Permissões de acesso pela API (Data API)
+-- Projetos Supabase criados a partir de 30/05/2026 não liberam as tabelas
+-- automaticamente: sem estes GRANTs a API responde 42501 (permission denied).
+-- Os GRANTs só abrem a porta; quem decide quais linhas cada um acessa é a RLS.
+-- ---------------------------------------------------------------------------
+grant usage on schema public to authenticated;
+grant select on public.usuarios to authenticated;
+grant select, insert, update, delete on public.quadras to authenticated;
+grant select, insert, update, delete on public.reservas to authenticated;
+grant execute on function public.perfil_atual() to authenticated;
+grant execute on function public.inicio_reserva(date, smallint) to authenticated;
 grant execute on function public.horarios_ocupados(uuid, date) to authenticated;

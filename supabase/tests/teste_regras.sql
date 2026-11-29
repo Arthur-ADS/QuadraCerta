@@ -2,8 +2,6 @@
 -- Uso local: ver supabase/tests/README.md
 \set ON_ERROR_STOP on
 \o /dev/null
-grant usage on schema public to authenticated;
-grant select, insert, update, delete on all tables in schema public to authenticated;
 
 -- Registra o resultado de cada caso de teste
 create temp table resultado (caso text, esperado text, obtido text);
