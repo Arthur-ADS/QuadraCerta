@@ -1,7 +1,8 @@
 import { useFocusEffect } from '@react-navigation/native';
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { OrigemDados, ResultadoConsulta } from '../../domain/models';
 import { traduzirErro } from '../../data/remote/erros';
+import { useOnline } from '../../services/conectividade';
 
 export interface EstadoConsulta<T> {
   dados: T | null;
@@ -47,6 +48,16 @@ export function useConsulta<T>(consultar: () => Promise<ResultadoConsulta<T>>): 
       executar();
     }, [executar]),
   );
+
+  // Quando a conexão cai ou volta com a tela aberta, consulta de novo para
+  // alternar entre servidor e cache e mostrar (ou esconder) o aviso offline.
+  const online = useOnline();
+  const onlineAnterior = useRef(online);
+  useEffect(() => {
+    if (onlineAnterior.current === online) return;
+    onlineAnterior.current = online;
+    if (jaCarregou.current) executar();
+  }, [online, executar]);
 
   return { dados, carregando, atualizando, erro, origem, recarregar: executar, definirDados: setDados };
 }
