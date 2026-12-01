@@ -90,7 +90,7 @@ export function AppNavigator() {
 
   return (
     <NavigationContainer>
-      <Pilha.Navigator screenOptions={opcoesCabecalho}>
+      <Pilha.Navigator screenOptions={{ ...opcoesCabecalho, headerBackTitle: 'Voltar' }}>
         {!usuario ? (
           <>
             <Pilha.Screen name="Login" component={LoginScreen} options={{ headerShown: false }} />
