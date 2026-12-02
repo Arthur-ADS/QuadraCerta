@@ -20,7 +20,13 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "blockedPermissions": ["android.permission.ACCESS_BACKGROUND_LOCATION"]
+      "blockedPermissions": [
+        "android.permission.ACCESS_BACKGROUND_LOCATION"
+      ],
+      "permissions": [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -39,6 +45,12 @@
           "color": "#0B5D3B"
         }
       ]
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "f64ec86c-35ff-4d88-bf89-3ea6471d647e"
+      }
+    },
+    "owner": "arthur-ads"
   }
 }
